@@ -1,0 +1,42 @@
+{
+	"567fad27-32c2-41a3-b041-142eb4380078": {
+		"task": "schemaCompare",
+		"label": "123",
+		"description": "",
+		"createTime": "202604071640",
+		"updateTime": "202604071640",
+		"state": {
+			"project": "TrB_Clickhouse",
+			"onlyChangelog": false,
+			"sourceContainerId": "com_clickhouse-19d67c284d4-50bde6ae8fbe1714",
+			"sourceObjects": [
+				"com_clickhouse-19d67c284d4-50bde6ae8fbe1714/TrB/HistoricCandle",
+				"com_clickhouse-19d67c284d4-50bde6ae8fbe1714/TrB/HistoricCandle_new"
+			],
+			"targetContainerId": "com_clickhouse-19d67c284d4-50bde6ae8fbe1714",
+			"targetObjects": [
+				"com_clickhouse-19d67c284d4-50bde6ae8fbe1714/TrB"
+			],
+			"doCreate": true,
+			"doDrop": true,
+			"doChange": true,
+			"quoteAllObjectsNames": true,
+			"caseInsensitiveCompare": false,
+			"exportFile": false,
+			"outputFilePattern": "compare-${database}-${timestamp}.sql",
+			"reportEngineId": "",
+			"logLevel": "OFF",
+			"containersMapping": {
+				"com_clickhouse-19d67c284d4-50bde6ae8fbe1714/TrB": "com_clickhouse-19d67c284d4-50bde6ae8fbe1714/TrB"
+			},
+			"hasLiquibaseLicense": false
+		}
+	},
+	"bd36bd53-bad2-4e61-b010-ce069541b72c": {
+		"task": "dataImport",
+		"label": "asd",
+		"description": "",
+		"createTime": "202604080208",
+		"updateTime": "202604080208"
+	}
+}
