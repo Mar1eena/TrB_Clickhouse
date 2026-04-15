@@ -15,6 +15,12 @@
 				"type": "dev",
 				"closeIdleConnection": true,
 				"auth-model": "native"
+			},
+			"extensions": {
+				"ai.assistant": {
+					"confirmed": true,
+					"mcpEnabled": false
+				}
 			}
 		}
 	},

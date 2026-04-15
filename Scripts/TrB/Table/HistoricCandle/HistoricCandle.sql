@@ -16,11 +16,10 @@ CREATE TABLE IF NOT EXISTS TrB.hc
 ENGINE = ReplacingMergeTree()
 ORDER BY (uid, interval, time);
 
-
 -- maxmin
 CREATE TABLE IF NOT EXISTS TrB.hc_agg
 (
-    uid	String,
+    uid				String,
     interval		Int8,
     minTime			AggregateFunction(min, DateTime64(3)),
     maxTime			AggregateFunction(max, DateTime64(3))
@@ -36,27 +35,25 @@ AS SELECT
     minState(time)	AS minTime,
     maxState(time)	AS maxTime
 FROM TrB.hc
-GROUP BY uid, interval;
+GROUP BY (uid, interval);
 
--- counts hc for instrument per day
-CREATE TABLE IF NOT EXISTS TrB.hc_daily_counts
+-- last download
+CREATE TABLE IF NOT EXISTS TrB.hc_last_download
 (	
 	uid					String,
 	interval 			Int8,
-	day					Date,
-	candlesCount		UInt32,
-	candles_presence	Bool
+    download_start		DateTime64(3),
+    download_end		DateTime64(3)
 )
 ENGINE = ReplacingMergeTree()
-ORDER BY (uid, interval, day);
+ORDER BY (uid, interval);
 
-CREATE MATERIALIZED VIEW IF NOT EXISTS TrB.hc_daily_counts_mv 
-TO TrB.hc_daily_counts
+CREATE MATERIALIZED VIEW IF NOT EXISTS TrB.hc_last_download_agg_mv
+TO TrB.hc_agg
 AS SELECT
-    uid					AS uid,
-    interval			AS interval,
-    toDate(time)		AS day,
-    count(*)			AS candlesCount,
-    candlesCount != 0	AS candles_presence
-FROM TrB.hc
-GROUP BY uid, interval, toDate(time);
+    uid						AS uid,
+    interval				AS interval,
+    maxState(download_end)	AS maxTime
+FROM TrB.hc_last_download
+GROUP BY (uid, interval);
+
