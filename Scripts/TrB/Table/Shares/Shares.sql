@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS TrB.Shares
+CREATE TABLE IF NOT EXISTS TrB.sh
 (
     uid                         String,     	-- Уникальный идентификатор инструмента
     figi                        String,      	-- FIGI-идентификатор инструмента
@@ -49,8 +49,7 @@ CREATE TABLE IF NOT EXISTS TrB.Shares
     brand_logo_base_color		String,			-- Основной цвет логотипа бренда
     brand_text_color			String,			-- Цвет текста бренда
     dlong_client				Decimal(18, 9),	-- Ставка риска в лонг (с учетом риска клиента)
-    dshort_client				Decimal(18, 9),	-- Ставка риска в шорт (с учетом риска клиента)
-    Sign						Int8
+    dshort_client				Decimal(18, 9)	-- Ставка риска в шорт (с учетом риска клиента)
 )
 ENGINE = ReplacingMergeTree()
-ORDER BY uid
+ORDER BY (uid);
