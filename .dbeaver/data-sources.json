@@ -22,6 +22,24 @@
 					"mcpEnabled": false
 				}
 			}
+		},
+		"mysql8-19dd4a713f1-5fb74fdc44b5c5f8": {
+			"provider": "mysql-ee",
+			"driver": "mysql8",
+			"name": "WOW",
+			"save-password": true,
+			"configuration": {
+				"host": "localhost",
+				"port": "3306",
+				"url": "jdbc:mysql://localhost:3306/",
+				"configurationType": "MANUAL",
+				"type": "dev",
+				"closeIdleConnection": true,
+				"provider-properties": {
+					"@dbeaver-show-all-dbs@": "true"
+				},
+				"auth-model": "native"
+			}
 		}
 	},
 	"connection-types": {

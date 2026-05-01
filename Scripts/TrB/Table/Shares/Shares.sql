@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS TrB.sh
+CREATE TABLE IF NOT EXISTS TrB.sht
 (
     uid                         String,     	-- Уникальный идентификатор инструмента
     figi                        String,      	-- FIGI-идентификатор инструмента
